@@ -1,18 +1,25 @@
-"""Draw the Blably logo files in brand/ from Nunito 800 glyph outlines.
+"""Draw the Talktonic logo files in brand/ : the mark from simple shapes, the wordmark from Nunito 800 outlines.
 
-Usage: pip install fonttools brotli && python3 tools/draw-logo.py
-The mark is a lowercase "b" that is itself a speech bubble: flat, one colour, no tile inside a tile.
+Usage: pip install fonttools brotli shapely && python3 tools/draw-logo.py
+Then: node tools/draw-images.js   (PNG icons, README banners, screenshots, social image)
+
+The mark is a round speech bubble with a lowercase "t" cut out of it; the tail sits at the bottom left,
+as it did on the earlier "b" mark. Flat, one colour, no gradients, no tile inside a tile. Approved 28.11.2026.
 """
+import math
 from pathlib import Path
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
+from shapely.geometry import Point, LineString, Polygon
+from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT = TTFont(ROOT / 'fonts' / 'nunito-latin-800-normal.woff2')
 BRAND = ROOT / 'brand'
-NAME = 'Blably'   # wordmark text
+NAME = 'Talktonic'   # wordmark text
+BLUE, INK = '#2F6BFF', '#0E1B3D'
 
 def outline(text, size):
     cmap, gs, s = FONT.getBestCmap(), FONT.getGlyphSet(), size / FONT['head'].unitsPerEm
@@ -25,28 +32,51 @@ def outline(text, size):
         g = cmap[ord(ch)]; gs[g].draw(TransformPen(pen, (s, 0, 0, -s, x - x0, -y0))); x += gs[g].width * s
     return pen.getCommands(), x1 - x0, y1 - y0
 
-# The mark: a lowercase "b" that is itself a speech bubble. The stem's foot kicks out into the tail.
-# One flat shape, one colour, no gradients. Drawn on a 512 grid.
-B_PATH = ('M146 108A40 40 0 0 1 226 108V168A150 150 0 1 1 214 446'
-          'L132 482C118 488 108 476 116 464L146 418Z'
-          'M302 236A64 64 0 1 0 302.1 236Z')
-BLUE, INK = '#2F6BFF', '#0E1B3D'
+# ── The mark, on a 512 grid ──
+def stroke(pts, w):                       # a stroke with round ends
+    return LineString(pts).buffer(w / 2, cap_style='round', join_style='round', quad_segs=32)
+def arc(cx, cy, r, a0, a1, n=48):         # degrees; 0 = right, 90 = down
+    return [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+def smooth(g, r):                         # soften every corner a little
+    return g.buffer(r, quad_segs=16).buffer(-2 * r, quad_segs=16).buffer(r, quad_segs=16)
+
+body = Point(276, 258).buffer(184, quad_segs=64)                        # the bubble
+tail = smooth(Polygon([(150, 360), (104, 480), (226, 420)]), 10)         # its tail, bottom left
+letter = unary_union([                                                    # the "t": stem with a foot, and the crossbar
+    stroke([(258, 128), (258, 300)] + arc(318, 300, 60, 180, 90)[1:] + [(352, 360)], 62),
+    stroke([(194, 196), (338, 196)], 62)])
+MARK_SHAPE = smooth(unary_union([body, tail]), 4).difference(letter).simplify(0.25)
+
+def path(g):
+    out = []
+    for ring in [g.exterior, *g.interiors]:
+        c = list(ring.coords)[:-1]
+        out.append('M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in c) + 'Z')
+    return ''.join(out)
+T_PATH = path(MARK_SHAPE)
+x0, y0, x1, y1 = MARK_SHAPE.bounds
+BOX = (math.floor(x0), math.floor(y0), math.ceil(x1) - math.floor(x0), math.ceil(y1) - math.floor(y0))
 def mark(color):
-    return f'<path d="{B_PATH}" fill="{color}" fill-rule="evenodd"/>'
-# In the app icon the mark is centred on its optical centre (bowl + stem, ~280,278) and scaled to leave air.
-ICON = f'<rect width="512" height="512" rx="112" fill="{BLUE}"/><g transform="translate(256 256) scale(.84) translate(-282 -276)">' + mark('#FFFFFF') + '</g>'
-(BRAND / 'blably-icon.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">{ICON}</svg>')
-(BRAND / 'blably-mark.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 54 362 438">{mark(BLUE)}</svg>')
+    return f'<path d="{T_PATH}" fill="{color}" fill-rule="evenodd"/>'
+
+# In the app icon the mark is centred on the bubble (the tail hangs below) and scaled to leave air
+ICON = (f'<rect width="512" height="512" rx="112" fill="{BLUE}"/>'
+        f'<g transform="translate(256 256) scale(.8) translate(-266 -268)">' + mark('#FFFFFF') + '</g>')
+(BRAND / 'talktonic-icon.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">{ICON}</svg>\n')
+(BRAND / 'talktonic-mark.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{" ".join(map(str, BOX))}">{mark(BLUE)}</svg>\n')
 word, W, H = outline(NAME, 120)
-(BRAND / 'blably-wordmark.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.1f} {H:.1f}"><path d="{word}" fill="{INK}"/></svg>')
-# Lockup: the bare mark (no tile) next to the wordmark; the mark's bowl sits on the text baseline.
-for name, ink in (('blably-lockup.svg', INK), ('blably-lockup-dark.svg', '#FFFFFF')):
-    mh = H * 1.32                      # mark height relative to the wordmark
-    ms = mh / 438                      # scale of the 362x438 mark box
-    gap = H * 0.22
-    total_w = 362 * ms + gap + W
+(BRAND / 'talktonic-wordmark.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.1f} {H:.1f}"><path d="{word}" fill="{INK}"/></svg>\n')
+# Lockup: the bare mark (no tile) next to the wordmark; the bubble's middle lines up with the letters' middle
+for name, ink in (('talktonic-lockup.svg', INK), ('talktonic-lockup-dark.svg', '#FFFFFF')):
+    mh = H * 1.18                       # mark height relative to the wordmark
+    ms = mh / BOX[3]
+    gap = H * 0.2
+    word_y = mh * 0.06                  # the tail hangs a little below the text
     (BRAND / name).write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w:.1f} {mh:.1f}">'
-        f'<g transform="scale({ms:.4f}) translate(-100 -54)">{mark(BLUE)}</g>'
-        f'<g transform="translate({362 * ms + gap:.1f},{mh - H - mh * 0.035:.1f})"><path d="{word}" fill="{ink}"/></g></svg>')
-print('brand files written to', BRAND)
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {BOX[2] * ms + gap + W:.1f} {mh:.1f}">'
+        f'<g transform="scale({ms:.4f}) translate({-BOX[0]} {-BOX[1]})">{mark(BLUE)}</g>'
+        f'<g transform="translate({BOX[2] * ms + gap:.1f},{word_y:.1f})"><path d="{word}" fill="{ink}"/></g></svg>\n')
+# The same mark, inline in the app: ui/mark.js (generated, do not edit by hand)
+(ROOT / 'ui' / 'mark.js').write_text('/* Screens: the Talktonic mark. Generated by tools/draw-logo.py, do not edit by hand. */\n'
+                                     f"export const MARK_BOX = '{' '.join(map(str, BOX))}';\nexport const MARK_PATH = '{T_PATH}';\n")
+print('brand files written to', BRAND, '| mark box', BOX, '| path', len(T_PATH), 'chars')

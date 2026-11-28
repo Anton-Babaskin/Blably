@@ -1,4 +1,4 @@
-<p align="center"><img src="brand/blably-lockup.svg" alt="Blably" height="56"></p>
+<p align="center"><img src="brand/talktonic-lockup.svg" alt="Talktonic" height="56"></p>
 
 # План развития Talktonic
 
@@ -47,6 +47,7 @@
 - [x] README на трёх языках, манифест для установки на телефон
 - [x] Лицензии: код AGPL-3.0-or-later, уроки и звук CC BY-NC-SA 4.0 (`LICENSE`, `LICENSE-CONTENT.md`)
 - [x] Переименование в Blably и новый знак: строчная «b», которая сама является облачком речи
+- [x] Переименование в Talktonic и знак «t-облачко»: круглое облачко речи с вырезанной «t» (28.11.2026)
 
 ## 1. Фундамент
 

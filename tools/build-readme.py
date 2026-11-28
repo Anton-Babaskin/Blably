@@ -195,7 +195,7 @@ python3 -m http.server 8000
 
 {t['credits']}
 
-<p align="center"><br><img src="brand/blably-icon.svg" width="40" alt=""><br><sub>{t['footer']}</sub></p>
+<p align="center"><br><img src="brand/talktonic-icon.svg" width="40" alt=""><br><sub>{t['footer']}</sub></p>
 '''
     (ROOT / FILES[l]).write_text(md, encoding='utf8')
 print('ok')
