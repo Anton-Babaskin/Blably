@@ -2,16 +2,16 @@
    {title | name, steps, kind, ...} or null when there is nothing to practise.
    title is a code the screens turn into words ('review', 'listening', ...); name is course text. */
 import { pick, shuffle, random } from './text.js';
-import { Step, uniqItems } from './steps.js';
+import { uniqItems } from './steps.js';
 import { daily } from './progress.js';
 
 /* S: the progress of this course (see progress.js) */
 export function createSessions({ S, course, srs }) {
-  const C = course;
+  const C = course, Step = course.steps;
   return {
     lesson(id) {
       const l = C.lesson(id);
-      return l ? { name: l.t, steps: l.steps, lessonId: id, enroll: C.lessonItems(l).map(x => x.tr), kind: 'lesson' } : null;
+      return l ? { name: l.t, steps: l.steps, lessonId: id, enroll: C.lessonItems(l).map(x => x.target), kind: 'lesson' } : null;
     },
     /* Due phrases; the higher the box, the harder the exercise */
     review() {
@@ -19,7 +19,7 @@ export function createSessions({ S, course, srs }) {
       if (!due.length) return null;
       const pool = uniqItems([...due, ...C.LISTEN_POOL]);
       const steps = due.map(it => {
-        const b = srs.get(it.tr).b;
+        const b = srs.get(it.target).b;
         if (b <= 1) return Step.recognize(it, pool);
         if (b === 2) return random() < .5 ? Step.recall(it, pool) : Step.listen(it, pool, 'mc');
         if (b === 3) return Step.listen(it, pool, pick(['build', 'type']));
@@ -29,7 +29,7 @@ export function createSessions({ S, course, srs }) {
     },
     words(items, name) {
       items = uniqItems(items);
-      const fresh = shuffle(items.filter(x => !srs.known(x.tr)));
+      const fresh = shuffle(items.filter(x => !srs.known(x.target)));
       const set = (fresh.length >= 4 ? fresh : shuffle(items.slice())).slice(0, 6);
       if (set.length < 4) return null;
       const pool = items.length >= 8 ? items : uniqItems([...items, ...C.BASE_ITEMS]);
@@ -38,7 +38,7 @@ export function createSessions({ S, course, srs }) {
         ...shuffle(set.map(it => Step.recall(it, pool))),
         ...shuffle(set.slice(0, 3).map(it => Step.listen(it, pool, 'type'))),
         ...shuffle(set.slice(3).map(it => Step.speak(it)))];
-      return { name, steps, enroll: set.map(x => x.tr), kind: 'words' };
+      return { name, steps, enroll: set.map(x => x.target), kind: 'words' };
     },
     listening(items, name) {
       const pool = items.length >= 8 ? items : C.LISTEN_POOL;

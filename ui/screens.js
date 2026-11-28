@@ -47,7 +47,7 @@ export const App = (() => {
         <div class="card stat">${tileIcon(ICON.layers)}<b>${srs.count()}</b><i>${t('today.inMemory', { n: srs.count() })}</i></div>
         <div class="card stat">${tileIcon(ICON.bolt)}<b>${G.xp}</b><i>${t('today.xpTotal')}</i></div></section>
       <h2 class="sec">${t('today.wordOfDay')}</h2>
-      <button class="card wod rise" data-say="${esc(w.tr)}"><span><b>${esc(w.tr)}</b><i>${esc(w.ru)}</i></span><span class="say lg">${ICON.play}</span></button>
+      <button class="card wod rise" data-say="${esc(w.target)}"><span><b>${esc(w.target)}</b><i>${esc(w.base)}</i></span><span class="say lg">${ICON.play}</span></button>
       <div class="foot" id="resetbox"><button class="link muted" id="reset">${t('today.reset')}</button></div>`;
     },
     course() {
@@ -85,11 +85,11 @@ export const App = (() => {
       if (V.cat) return screens.cat();
       return `${topbar()}<header class="head"><h1>${t('words.title')}</h1><p class="lead">${t('words.lead', { n: course.totalWords })}</p></header>
       ${course.groups.map(g => `<h2 class="sec">${g.g}</h2><p class="sec-d">${g.d}</p><div class="tiles">${g.cats.map(c => {
-        const its = course.catItems(c), k = its.filter(x => srs.known(x.tr)).length;
+        const its = course.catItems(c), k = its.filter(x => srs.known(x.target)).length;
         return `<button class="card tile-c" data-cat="${c.id}"><b>${esc(c.s)}</b><span>${c.n}</span><i>${t('words.known', { k, n: its.length })}</i><span class="meter"><i style="width:${k / its.length * 100}%"></i></span></button>`; }).join('')}</div>`).join('')}`;
     },
     cat() {
-      const c = course.catById(V.cat), its = course.catItems(c), k = its.filter(x => srs.known(x.tr)).length;
+      const c = course.catById(V.cat), its = course.catItems(c), k = its.filter(x => srs.known(x.target)).length;
       return `${backbar(t('words.title'))}
       <header class="head tight"><h1>${c.n}</h1><p class="lead">${t('words.catLead', { k, n: its.length })}</p></header>
       <div class="pair-btn"><button class="btn" id="c-learn">${t('words.learn')}</button><button class="btn soft" id="c-listen">${ICON.headphones}${t('words.listen')}</button></div>

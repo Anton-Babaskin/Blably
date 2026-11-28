@@ -13,11 +13,5 @@ export function shuffle(a) {
   return a;
 }
 export const uniq = a => [...new Set(a)];
-export const lc = s => s.toLocaleLowerCase('tr');
-/* Comparison forms: norm keeps punctuation, cmp drops it, fold drops Turkish diacritics */
-export const norm = s => lc(String(s)).replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim();
-export const cmp = s => norm(s).replace(/[.,!?;:…]/g, '').replace(/\s+/g, ' ').trim();
-export const fold = s => s.replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/â/g, 'a');
-/* The spoken form of a Turkish string: this is also the key of its audio clip */
+/* The spoken form of a phrase in the language being learned: this is also the key of its audio clip */
 export const speakKey = t => String(t).replace(/\(.*?\)/g, '').replace(/…|\.\.\./g, '').replace(/\s*\/\s*/g, ', ').replace(/\s+/g, ' ').replace(/^[\s,]+/, '').trim();
-export const hasCyr = s => /[а-яё]/i.test(s);

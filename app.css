@@ -255,8 +255,8 @@ button.row:hover{background:#FAFCFF}
 .mic-badge svg{width:26px;height:26px}
 .q-main{flex:1;min-width:0;font-size:19px;font-weight:550}
 .q-main b{color:var(--blue);font-weight:750}
-.big-tr{font-family:var(--f-display);font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.12;word-break:break-word;color:var(--ink)}
-.big-ru{font-size:24px;font-weight:650;letter-spacing:-.015em;line-height:1.25}
+.big-target{font-family:var(--f-display);font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.12;word-break:break-word;color:var(--ink)}
+.big-base{font-size:24px;font-weight:650;letter-spacing:-.015em;line-height:1.25}
 .gq-task{font-size:13.5px;font-weight:650;color:var(--blue);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}
 .gq-word,.gq-sent{font-family:var(--f-display);font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.12}
 .gq-tr{font-size:15px;color:var(--muted);margin-top:6px;font-weight:450}
@@ -268,7 +268,7 @@ button.row:hover{background:#FAFCFF}
   box-shadow:inset 0 0 0 1.5px #E3E9F6,0 3px 0 #E3E9F6;transition:transform .12s var(--ease),box-shadow .15s,background .15s,color .15s}
 .opt:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--blue-200),0 3px 0 var(--blue-100)}
 .opt:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 0 0 1.5px var(--blue-200),0 1px 0 var(--blue-100)}
-.opt.tr{font-family:var(--f-display);font-size:20px;font-weight:800;text-align:center;letter-spacing:-.01em}
+.opt.target{font-family:var(--f-display);font-size:20px;font-weight:800;text-align:center;letter-spacing:-.01em}
 .opt.sel{background:var(--blue-50);color:var(--blue-d);box-shadow:inset 0 0 0 2px var(--blue),0 3px 0 var(--blue-200)}
 .opt.ok{background:var(--good-50);color:var(--good);box-shadow:inset 0 0 0 2px var(--good),0 3px 0 var(--good-200);animation:pop .35s var(--ease)}
 .opt.no{background:var(--bad-50);color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad),0 3px 0 var(--bad-200);animation:shake .35s}
@@ -295,7 +295,7 @@ button.row:hover{background:#FAFCFF}
 .match>div{display:grid;gap:10px;align-content:start}
 .mt{background:var(--card);border-radius:var(--r-sm);padding:14px 12px;min-height:62px;font-size:16px;font-weight:600;word-break:break-word;text-align:center;
   box-shadow:inset 0 0 0 1.5px #E3E9F6,0 3px 0 #E3E9F6;transition:all .15s var(--ease)}
-.mt.tr{font-family:var(--f-display);font-size:18px;font-weight:800}
+.mt.target{font-family:var(--f-display);font-size:18px;font-weight:800}
 .mt.sel{background:var(--blue-50);color:var(--blue-d);box-shadow:inset 0 0 0 2px var(--blue),0 3px 0 var(--blue-200)}
 .mt.no{background:var(--bad-50);color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad);animation:shake .3s}
 .mt.done{background:var(--good-50);color:var(--good);box-shadow:none;opacity:.55;transform:scale(.97)}
@@ -385,6 +385,6 @@ details li{margin:4px 0}
 .fin-stats i{font-size:12.5px;color:var(--muted)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (max-width:370px){h1{font-size:31px}.opts.two{grid-template-columns:1fr}.gq-word,.gq-sent,.big-tr{font-size:29px}.stats{gap:8px}.stat b{font-size:21px}}
+@media (max-width:370px){h1{font-size:31px}.opts.two{grid-template-columns:1fr}.gq-word,.gq-sent,.big-target{font-size:29px}.stats{gap:8px}.stat b{font-size:21px}}
 /* First start with several courses: only the course choice */
 body.choosing .tabs{display:none}

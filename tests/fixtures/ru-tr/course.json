@@ -1,0 +1,15 @@
+{
+  "id": "ru-tr",
+  "target": "ru",
+  "base": "tr",
+  "voice": "ru",
+  "audioStart": [],
+  "defaultTopics": [],
+  "listen": ["greet"],
+  "wordOfDay": ["greet"],
+  "firstGrammar": [],
+  "greet": {"night":"Доброй ночи","morning":"Доброе утро","day":"Добрый день","evening":"Добрый вечер"},
+  "praise": ["Верно!","Отлично!"],
+  "perfect": "Отлично!",
+  "bye": "До завтра!"
+}
