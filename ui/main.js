@@ -6,13 +6,14 @@ import { Player } from './player.js';
 import { G, loadCatalog, loadCourse } from './state.js';
 import { useLang, startLang, t } from './i18n.js';
 import { esc } from './dom.js';
+import { APP_NAME } from './common.js';
 import { startCourse } from '../core/catalog.js';
 
 const [langDone, listDone] = await Promise.allSettled([useLang(startLang(G.lang)), loadCatalog()]);
 function fail(e) {
   console.error(e);
   const note = langDone.status === 'fulfilled' ? `<p class="lead">${esc(t('app.loadError'))}</p>` : '';
-  document.querySelector('#app').innerHTML = `<header class="head"><h1>Blably</h1>${note}</header>`;
+  document.querySelector('#app').innerHTML = `<header class="head"><h1>${APP_NAME}</h1>${note}</header>`;
 }
 Player.onClose(() => App.render());
 if (listDone.status === 'rejected') fail(listDone.reason);

@@ -2,7 +2,7 @@
    Numbers and plans come from the core; this file only draws them and passes taps on. Texts come from i18n/. */
 import { $, $$, esc } from './dom.js';
 import { ICON, MARK } from './icons.js';
-import { playBtn, ring, lang } from './common.js';
+import { playBtn, ring, lang, APP_NAME } from './common.js';
 import { Player } from './player.js';
 import { G, S, save, now, today, course, srs, sessions, catalog, loadCourse } from './state.js';
 import { t, currentLang, useLang, chosenLang } from './i18n.js';
@@ -18,7 +18,7 @@ export const App = (() => {
   const V = { tab: 'today', cat: null, back: 'today', base: null, first: false };
   const ZIG = [0, 56, 84, 56, 0, -56, -84, -56];
 
-  const topbar = () => `<div class="topbar"><div class="brand">${MARK}<span>Blably</span></div><div class="top-r"><div class="chip-streak" title="${esc(t('top.streak'))}">${ICON.flame}<b>${streak(G, now())}</b></div><button class="gear" id="gear" aria-label="${esc(t('top.settings'))}">${ICON.gear}</button></div></div>`;
+  const topbar = () => `<div class="topbar"><div class="brand">${MARK}<span>${APP_NAME}</span></div><div class="top-r"><div class="chip-streak" title="${esc(t('top.streak'))}">${ICON.flame}<b>${streak(G, now())}</b></div><button class="gear" id="gear" aria-label="${esc(t('top.settings'))}">${ICON.gear}</button></div></div>`;
   const backbar = label => `<div class="topbar"><button class="back" id="back">${ICON.back}${esc(label)}</button></div>`;
   const tileIcon = (ic, cls) => `<span class="ic-tile ${cls || ''}">${ic}</span>`;
 
@@ -115,7 +115,7 @@ export const App = (() => {
     /* «Я говорю на… → хочу учить…». At the first start (several courses, none chosen yet) there is no way back. */
     pick() {
       const base = V.base || firstBase(catalog, G.course, currentLang());
-      return `${V.first ? `<div class="topbar"><div class="brand">${MARK}<span>Blably</span></div></div>` : backbar(t('settings.title'))}
+      return `${V.first ? `<div class="topbar"><div class="brand">${MARK}<span>${APP_NAME}</span></div></div>` : backbar(t('settings.title'))}
       <header class="head tight"><h1>${t('pick.title')}</h1></header>
       <div class="label">${t('pick.speak')}</div>
       <div class="card rows rise" role="radiogroup" aria-label="${esc(t('pick.speak'))}">${bases(catalog).map(b => radio('base', b, LANG_NAMES[b] || b, '', b === base)).join('')}</div>

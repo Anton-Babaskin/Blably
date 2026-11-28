@@ -1,4 +1,4 @@
-"""Generate the Blably README.md (English), README.uk.md and README.ru.md from one template.
+"""Generate the Talktonic README.md (English), README.uk.md and README.ru.md from one template.
 
 Usage: python3 tools/build-readme.py
 Edit the texts in T below, never the generated README files by hand.
@@ -25,7 +25,7 @@ def switcher(cur):
 T={
 'en':dict(
  demo='Open the app',reviewlbl='Design review',live='live',nobuild='no build step',
- intro='**Blably** is a free app for learning languages both ways: Turkish for Russian and Ukrainian speakers, Russian and Ukrainian for Turkish speakers, and later English ↔ Russian. It is built for people who live next to a language and want to start *speaking* it: words, confidence and a daily habit. Ten minutes a day, right in the browser, without sign-up.',
+ intro='**Talktonic** is a free app for learning languages both ways: Turkish for Russian and Ukrainian speakers, Russian and Ukrainian for Turkish speakers, and later English ↔ Russian. It is built for people who live next to a language and want to start *speaking* it: words, confidence and a daily habit. Ten minutes a day, right in the browser, without sign-up.',
  ui_note='Live now: Turkish for Russian speakers. The interface is getting Russian, Ukrainian and English versions; the other courses follow the roadmap.',
  h_feat='What’s inside',
  feats=[('path','Two tracks','Conversation: 20 lessons of ready-made phrases for real life. Grammar: 14 lessons on how Turkish words are built.'),
@@ -50,7 +50,7 @@ T={
  footer='Made in Istanbul'),
 'ru':dict(
  demo='Открыть приложение',reviewlbl='Дизайн-ревью',live='работает',nobuild='без сборки',
- intro='**Blably** — бесплатное приложение для изучения языков в обе стороны: турецкий для русско- и украиноязычных, русский и украинский для турков, позже английский ↔ русский. Для тех, кто живёт рядом с языком и хочет начать на нём *говорить*: слова, уверенность и ежедневная привычка. Десять минут в день, прямо в браузере, без регистрации.',
+ intro='**Talktonic** — бесплатное приложение для изучения языков в обе стороны: турецкий для русско- и украиноязычных, русский и украинский для турков, позже английский ↔ русский. Для тех, кто живёт рядом с языком и хочет начать на нём *говорить*: слова, уверенность и ежедневная привычка. Десять минут в день, прямо в браузере, без регистрации.',
  ui_note='Сейчас работает турецкий для русскоязычных. Интерфейс переводится на русский, украинский и английский, остальные курсы — по плану.',
  h_feat='Что внутри',
  feats=[('path','Два трека','Разговорный: 20 уроков готовых фраз для жизни. Грамматика: 14 уроков о том, как устроены турецкие слова.'),
@@ -75,7 +75,7 @@ T={
  footer='Сделано в Стамбуле'),
 'uk':dict(
  demo='Відкрити застосунок',reviewlbl='Дизайн-рев’ю',live='працює',nobuild='без збірки',
- intro='**Blably** — безкоштовний застосунок для вивчення мов в обидва боки: турецька для україно- та російськомовних, українська й російська для турків, згодом англійська ↔ російська. Для тих, хто живе поруч із мовою і хоче почати нею *говорити*: слова, впевненість і щоденна звичка. Десять хвилин на день, просто в браузері, без реєстрації.',
+ intro='**Talktonic** — безкоштовний застосунок для вивчення мов в обидва боки: турецька для україно- та російськомовних, українська й російська для турків, згодом англійська ↔ російська. Для тих, хто живе поруч із мовою і хоче почати нею *говорити*: слова, впевненість і щоденна звичка. Десять хвилин на день, просто в браузері, без реєстрації.',
  ui_note='Зараз працює турецька для російськомовних. Інтерфейс перекладається українською, російською та англійською, інші курси — за планом.',
  h_feat='Що всередині',
  feats=[('path','Два треки','Розмовний: 20 уроків готових фраз для життя. Граматика: 14 уроків про те, як побудовані турецькі слова.'),
@@ -120,7 +120,7 @@ flowchart LR
     struct='\n'.join(f'| `{a}` | {b} |' for a,b in t['struct'])
     road='\n'.join(f'| {i+1}. **{a}** | {b} |' for i,(a,b) in enumerate(t['road']))
     md=f'''<p align="center">
-  <img src="docs/assets/banner-{l}.png" alt="Blably" width="830">
+  <img src="docs/assets/banner-{l}.png" alt="Talktonic" width="830">
 </p>
 
 <p align="center">
@@ -143,7 +143,7 @@ flowchart LR
 
 > {t['ui_note']}
 
-<p align="center"><img src="docs/assets/screens.png" alt="Blably screens" width="830"></p>
+<p align="center"><img src="docs/assets/screens.png" alt="Talktonic screens" width="830"></p>
 
 ## {t['h_feat']}
 
