@@ -1,0 +1,42 @@
+# Checks for every pull request and every change of main. Only checks: nothing is built or published.
+name: Проверка
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    name: Синтаксис и тесты (node --test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Синтаксис
+        run: for f in core/*.js ui/*.js tools/*.js tests/*.js tests/browser/*.js sw.js; do node --check "$f"; done
+      - name: Тесты
+        run: node --test
+
+  browser:
+    name: В браузере (все виды занятий, языки, без интернета)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright, только на время проверки
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Пройти приложение в браузере
+        run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          node tests/browser/smoke.js http://localhost:8000
