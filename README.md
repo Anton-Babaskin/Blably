@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner-en.png" alt="Blably" width="830">
+  <img src="docs/assets/banner-en.png" alt="Talktonic" width="830">
 </p>
 
 <p align="center">
@@ -20,11 +20,11 @@
   <img src="https://img.shields.io/github/last-commit/Anton-Babaskin/Settlingo?style=flat-square&color=7F8BA8" alt="last commit">
 </p>
 
-**Blably** is a free app for learning languages both ways: Turkish for Russian and Ukrainian speakers, Russian and Ukrainian for Turkish speakers, and later English ↔ Russian. It is built for people who live next to a language and want to start *speaking* it: words, confidence and a daily habit. Ten minutes a day, right in the browser, without sign-up.
+**Talktonic** is a free app for learning languages both ways: Turkish for Russian and Ukrainian speakers, Russian and Ukrainian for Turkish speakers, and later English ↔ Russian. It is built for people who live next to a language and want to start *speaking* it: words, confidence and a daily habit. Ten minutes a day, right in the browser, without sign-up.
 
 > Live now: Turkish for Russian speakers. The interface is getting Russian, Ukrainian and English versions; the other courses follow the roadmap.
 
-<p align="center"><img src="docs/assets/screens.png" alt="Blably screens" width="830"></p>
+<p align="center"><img src="docs/assets/screens.png" alt="Talktonic screens" width="830"></p>
 
 ## What’s inside
 
@@ -106,4 +106,4 @@ Opening `index.html` directly from disk shows an empty page: browsers do not loa
 
 Code: [AGPL-3.0-or-later](LICENSE). Lessons, vocabulary and audio: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), non-commercial use with attribution. Turkish voice: [Piper](https://github.com/rhasspy/piper) `tr_TR-dfki-medium`, trained on [dfki-ot-data](https://github.com/marytts/dfki-ot-data/). Font: Nunito, SIL OFL 1.1. Details: [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
 
-<p align="center"><br><img src="brand/blably-icon.svg" width="40" alt=""><br><sub>Made in Istanbul</sub></p>
+<p align="center"><br><img src="brand/talktonic-icon.svg" width="40" alt=""><br><sub>Made in Istanbul</sub></p>

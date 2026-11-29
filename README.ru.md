@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner-ru.png" alt="Blably" width="830">
+  <img src="docs/assets/banner-ru.png" alt="Talktonic" width="830">
 </p>
 
 <p align="center">
@@ -20,11 +20,11 @@
   <img src="https://img.shields.io/github/last-commit/Anton-Babaskin/Settlingo?style=flat-square&color=7F8BA8" alt="last commit">
 </p>
 
-**Blably** — бесплатное приложение для изучения языков в обе стороны: турецкий для русско- и украиноязычных, русский и украинский для турков, позже английский ↔ русский. Для тех, кто живёт рядом с языком и хочет начать на нём *говорить*: слова, уверенность и ежедневная привычка. Десять минут в день, прямо в браузере, без регистрации.
+**Talktonic** — бесплатное приложение для изучения языков в обе стороны: турецкий для русско- и украиноязычных, русский и украинский для турков, позже английский ↔ русский. Для тех, кто живёт рядом с языком и хочет начать на нём *говорить*: слова, уверенность и ежедневная привычка. Десять минут в день, прямо в браузере, без регистрации.
 
 > Сейчас работает турецкий для русскоязычных. Интерфейс переводится на русский, украинский и английский, остальные курсы — по плану.
 
-<p align="center"><img src="docs/assets/screens.png" alt="Blably screens" width="830"></p>
+<p align="center"><img src="docs/assets/screens.png" alt="Talktonic screens" width="830"></p>
 
 ## Что внутри
 
@@ -106,4 +106,4 @@ python3 -m http.server 8000
 
 Код: [AGPL-3.0-or-later](LICENSE). Уроки, словарь и звук: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), только некоммерческое использование с указанием источника. Турецкий голос: [Piper](https://github.com/rhasspy/piper) `tr_TR-dfki-medium`, обучен на [dfki-ot-data](https://github.com/marytts/dfki-ot-data/). Шрифт: Nunito, SIL OFL 1.1. Подробно: [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
 
-<p align="center"><br><img src="brand/blably-icon.svg" width="40" alt=""><br><sub>Сделано в Стамбуле</sub></p>
+<p align="center"><br><img src="brand/talktonic-icon.svg" width="40" alt=""><br><sub>Сделано в Стамбуле</sub></p>

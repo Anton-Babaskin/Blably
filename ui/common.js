@@ -5,6 +5,9 @@ import { Sound } from './audio.js';
 import { t } from './i18n.js';
 import { course } from './state.js';
 
+/* The app's name: the same in every language, so not in the dictionaries */
+export const APP_NAME = 'Talktonic';
+
 /* Parameters for phrases that name the language being learned: «Как это {in}?» → «Как это по-турецки?» */
 export const lang = () => ({ in: t(`langs.${course.META.target}.in`) });
 

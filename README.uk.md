@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner-uk.png" alt="Blably" width="830">
+  <img src="docs/assets/banner-uk.png" alt="Talktonic" width="830">
 </p>
 
 <p align="center">
@@ -20,11 +20,11 @@
   <img src="https://img.shields.io/github/last-commit/Anton-Babaskin/Settlingo?style=flat-square&color=7F8BA8" alt="last commit">
 </p>
 
-**Blably** — безкоштовний застосунок для вивчення мов в обидва боки: турецька для україно- та російськомовних, українська й російська для турків, згодом англійська ↔ російська. Для тих, хто живе поруч із мовою і хоче почати нею *говорити*: слова, впевненість і щоденна звичка. Десять хвилин на день, просто в браузері, без реєстрації.
+**Talktonic** — безкоштовний застосунок для вивчення мов в обидва боки: турецька для україно- та російськомовних, українська й російська для турків, згодом англійська ↔ російська. Для тих, хто живе поруч із мовою і хоче почати нею *говорити*: слова, впевненість і щоденна звичка. Десять хвилин на день, просто в браузері, без реєстрації.
 
 > Зараз працює турецька для російськомовних. Інтерфейс перекладається українською, російською та англійською, інші курси — за планом.
 
-<p align="center"><img src="docs/assets/screens.png" alt="Blably screens" width="830"></p>
+<p align="center"><img src="docs/assets/screens.png" alt="Talktonic screens" width="830"></p>
 
 ## Що всередині
 
@@ -106,4 +106,4 @@ python3 -m http.server 8000
 
 Код: [AGPL-3.0-or-later](LICENSE). Уроки, словник і звук: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), лише некомерційне використання із зазначенням джерела. Турецький голос: [Piper](https://github.com/rhasspy/piper) `tr_TR-dfki-medium`, навчений на [dfki-ot-data](https://github.com/marytts/dfki-ot-data/). Шрифт: Nunito, SIL OFL 1.1. Детально: [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
 
-<p align="center"><br><img src="brand/blably-icon.svg" width="40" alt=""><br><sub>Зроблено в Стамбулі</sub></p>
+<p align="center"><br><img src="brand/talktonic-icon.svg" width="40" alt=""><br><sub>Зроблено в Стамбулі</sub></p>

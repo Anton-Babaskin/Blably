@@ -37,7 +37,7 @@ function legacy(v3, older, day) {
   return null;                                   // nothing saved at all
 }
 
-/* Saved texts: v4 = blably_v4, v3 = turkce_v3, older = turkce_v2 or turkce_v1.
+/* Saved texts: v4 = talktonic_v4, v3 = turkce_v3, older = turkce_v2 or turkce_v1.
    v4 wins; otherwise the older progress moves into course «tr-ru». Unknown or broken text gives a fresh state.
    The old keys are only read, never written: they stay as a backup. */
 export function restore({ v4, v3, older } = {}, day) {
