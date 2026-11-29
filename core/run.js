@@ -1,13 +1,15 @@
 /* Core: one session in progress. The queue of steps, checking an answer, the score,
    a second try at the end for every miss, and the summary when the queue runs out.
    The screens call these in order: start → (prepare → check → settle | matchDone) → next … → finish. */
-import { pick, shuffle, norm, cmp, fold, hasCyr } from './text.js';
+import { pick, shuffle } from './text.js';
 import { genQ, mkOptions } from './morph.js';
 import { addXP, daily, streak, dayNumber } from './progress.js';
 
 /* S: this course's progress, G: what all courses share (experience, days);
-   grammar: {nouns, verbs} from the course package, for made-up grammar questions */
-export function createRunner({ S, G, srs, now, grammar }) {
+   grammar: {nouns, verbs} from the course package, for made-up grammar questions;
+   lang: the rules of the language being learned, for comparing answers (langs.js) */
+export function createRunner({ S, G, srs, now, grammar, lang }) {
+  const { norm, cmp, fold } = lang;
   let P = null;
   const correctOf = (opts, right) => opts.map((o, i) => o === right ? i : -1).filter(i => i >= 0);
   const lineText = (s, line) => line.map(id => s._t.find(t => t.i === id).w).join(' ');
@@ -28,14 +30,14 @@ export function createRunner({ S, G, srs, now, grammar }) {
     stop() { P = null; },
     current: () => P.queue[P.i],
     /* Every phrase the session may speak, to fetch the audio early */
-    phrases: () => P.queue.flatMap(s => [s.tr, s.say, s.a, ...(s.ex || []).map(e => e[0]), ...(s.p || []).map(e => e[0])].filter(Boolean)),
+    phrases: () => P.queue.flatMap(s => [s.target, s.say, s.a, ...(s.ex || []).map(e => e[0]), ...(s.p || []).map(e => e[0])].filter(Boolean)),
 
     /* Fix the order of options and word tiles, make up the grammar question.
        Called once each time a step is shown. For 'match' returns the two shuffled columns. */
     prepare(s) {
       if (s.k === 'mc' || (s.k === 'listen' && s.m === 'mc')) { if (!s._o) s._o = shuffle(s.o.slice()); }
       else if (s.k === 'build') { if (!s._t) s._t = shuffle([...s.a.split(' '), ...(s.x || [])].map((w, i) => ({ w, i }))); }
-      else if (s.k === 'listen' && s.m === 'build') { if (!s._t) s._t = shuffle([...s.tr.split(' '), ...s.x].map((w, i) => ({ w, i }))); }
+      else if (s.k === 'listen' && s.m === 'build') { if (!s._t) s._t = shuffle([...s.target.split(' '), ...s.x].map((w, i) => ({ w, i }))); }
       else if (s.k === 'gq') {
         if (!s.q) { let q, g = 0; do { q = genQ(s.topic, grammar); } while (P.seen.has(q.answer) && g++ < 25); s.q = q; }
         P.seen.add(s.q.answer);
@@ -52,7 +54,7 @@ export function createRunner({ S, G, srs, now, grammar }) {
     check(s, input) {
       if (s.k === 'mc') {
         if (input.sel == null) return null;
-        const answerIsTarget = !hasCyr(s.o[0]);
+        const answerIsTarget = s.ol === 'target';
         return { ok: s._o[input.sel] === s.o[0], answer: s.o[0], correct: correctOf(s._o, s.o[0]), answerIsTarget, why: s.why,
           say: answerIsTarget ? s.o[0] : (s.say && !s.auto ? s.say : null) };
       }
@@ -73,14 +75,14 @@ export function createRunner({ S, G, srs, now, grammar }) {
       if (s.k === 'listen') {
         let ok, note = null, given = '', correct = null;
         if (s.m === 'mc') { if (input.sel == null) return null; ok = s._o[input.sel] === s.o[0]; correct = correctOf(s._o, s.o[0]); }
-        else if (s.m === 'build') { if (!input.line.length) return null; ok = cmp(lineText(s, input.line)) === cmp(s.tr); }
+        else if (s.m === 'build') { if (!input.line.length) return null; ok = cmp(lineText(s, input.line)) === cmp(s.target); }
         else {
           given = input.given; if (!given.trim()) return null;
-          const a = cmp(given), b = cmp(s.tr); ok = a === b;
+          const a = cmp(given), b = cmp(s.target); ok = a === b;
           if (!ok && fold(a) === fold(b)) { ok = true; note = 'letters'; }   // right apart from the special letters
         }
         const st = stat('listen'); st.n++; if (ok) st.c++;
-        return { ok, answer: s.tr, meaning: s.ru, correct, note, given, say: ok ? null : s.tr };
+        return { ok, answer: s.target, meaning: s.base, correct, note, given, say: ok ? null : s.target };
       }
       return null;
     },

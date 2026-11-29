@@ -2,12 +2,14 @@
    what to listen to, the word of the day. Built once when the course loads.
    pack: {course, lessons, words, grammar} — the four files of courses/<id>/ (see pack.js). */
 import { speakKey, shuffle } from './text.js';
-import { Step, uniqItems } from './steps.js';
+import { createSteps, uniqItems } from './steps.js';
+import { langRules } from './langs.js';
 
 export function indexCourse(pack) {
   const { talk: TALK, gram: GRAM } = pack.lessons, WG = pack.words, META = pack.course;
+  const L = langRules(META.target), Step = createSteps(L);
   const okPair = e => !/[=]/.test(e[1]) && speakKey(e[0]).length > 1;
-  const toItem = e => ({ tr: speakKey(e[0]), ru: e[1] });
+  const toItem = e => ({ target: speakKey(e[0]), base: e[1] });
   const lessonItems = l => l.steps.filter(s => s.k === 'learn').flatMap(s => s.ex).filter(okPair).map(toItem);
   const ALLCATS = WG.flatMap(g => g.cats);
   const catById = id => ALLCATS.find(c => c.id === id);
@@ -15,8 +17,8 @@ export function indexCourse(pack) {
   const TALK_ITEMS = TALK.flatMap(u => u.ls.flatMap(lessonItems));
   const BASE_ITEMS = WG[0].cats.flatMap(catItems);
   const DICT = new Map();
-  [...ALLCATS.flatMap(catItems), ...TALK_ITEMS].forEach(it => DICT.set(it.tr, it.ru));
-  const itemOf = k => ({ tr: k, ru: DICT.get(k) });
+  [...ALLCATS.flatMap(catItems), ...TALK_ITEMS].forEach(it => DICT.set(it.target, it.base));
+  const itemOf = k => ({ target: k, base: DICT.get(k) });
   const LISTEN_POOL = uniqItems([...TALK_ITEMS, ...META.listen.flatMap(id => catItems(catById(id)))]);
 
   /* Each conversation lesson ends with listening and saying things aloud.
@@ -30,10 +32,10 @@ export function indexCourse(pack) {
   const units = tr => tr === 'talk' ? talk : GRAM;
   const flat = tr => units(tr).flatMap((u, ui) => u.ls.map(l => ({ ...l, u, ui })));
   const ALL_LESSONS = [...flat('talk'), ...flat('gram')];
-  const wordPool = BASE_ITEMS.concat(...META.wordOfDay.map(id => catItems(catById(id)))).filter(x => x.tr.length > 3);
+  const wordPool = BASE_ITEMS.concat(...META.wordOfDay.map(id => catItems(catById(id)))).filter(x => x.target.length > 3);
 
   return {
-    META, grammar: pack.grammar, topics: pack.grammar.topics, units, flat, ALL_LESSONS, lessonItems,
+    META, lang: L, steps: Step, grammar: pack.grammar, topics: pack.grammar.topics, units, flat, ALL_LESSONS, lessonItems,
     lesson: id => ALL_LESSONS.find(x => x.id === id),
     groups: WG, ALLCATS, catById, catItems, TALK_ITEMS, BASE_ITEMS, DICT, itemOf, LISTEN_POOL,
     totalWords: ALLCATS.reduce((a, c) => a + c.it.length, 0),

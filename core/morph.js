@@ -1,5 +1,7 @@
 /* Core: Turkish morphology, suffix builder and question generator. Pure functions, no page access. */
-import { lc, pick, shuffle, random } from './text.js';
+import { pick, shuffle, random } from './text.js';
+import { langRules } from './langs.js';
+const { lc } = langRules('tr');
 /* ================= morphology engine ================= */
 const V='aeıioöuü', FRONT='eiöü', HARD='fstkçşhp';
 const V4={a:'ı',ı:'ı',o:'u',u:'u',e:'i',i:'i',ö:'ü',ü:'ü'};
@@ -136,15 +138,15 @@ function must(v,p){
 const TASK={plural:'Сделай «много»',loc:'Где? Добавь -de / -da',dat:'Куда? Добавь -e / -a',abl:'Откуда? Добавь -den / -dan',acc:'«Тот самый»: добавь -i'};
 const TNAME={pres:'сейчас',presNeg:'«не» сейчас',past:'в прошлом',pastNeg:'«не» в прошлом',fut:'в будущем',aor:'обычно',aorNeg:'обычно «не»',abil:'могу',must:'должен'};
 
-/* A grammar question as data: prompt {kind, task, word, tr, lead?, q?}, the answer and its parts.
-   The screen draws the prompt; task and tr are course text in the base language. */
+/* A grammar question as data: prompt {kind, task, word, base, lead?, q?}, the answer and its parts.
+   The screen draws the prompt; task and base (the translation) are course text in the base language. */
 function genQ(t,G){
   if(['plural','loc','dat','abl','acc','poss','poss1'].includes(t)){
     const pool=(t==='plural'||t.startsWith('poss'))?G.nouns.filter(n=>!n.p):G.nouns;
     const n=pick(pool), p=t==='poss1'?0:Math.floor(random()*5);
     const r=nounForm(n,t==='poss1'?'poss':t,p); let prompt;
-    if(t.startsWith('poss')) prompt={kind:'sent',task:['мой','твой','его / её','наш','ваш'][p],lead:PGEN[p],word:n.w,tr:n.r};
-    else prompt={kind:'word',task:TASK[t],word:n.w,tr:n.r};
+    if(t.startsWith('poss')) prompt={kind:'sent',task:['мой','твой','его / её','наш','ваш'][p],lead:PGEN[p],word:n.w,base:n.base};
+    else prompt={kind:'word',task:TASK[t],word:n.w,base:n.base};
     return {t,prompt,...r,answer:r.parts.join('')};
   }
   const v=pick(G.verbs), p=Math.floor(random()*6); let r, label;
@@ -154,7 +156,7 @@ function genQ(t,G){
     r={pres:()=>pres(v,p,false),presNeg:()=>pres(v,p,true),past:()=>past(v,p,false),pastNeg:()=>past(v,p,true),fut:()=>fut(v,p,neg),aor:()=>aor(v,p,false),aorNeg:()=>aor(v,p,true),abil:()=>abil(v,p),must:()=>must(v,p)}[t]();
     label=neg?'«не» в будущем':TNAME[t];
   }
-  const prompt={kind:'sent',task:`${PRU[p]} · ${label}`,lead:P[p][0].toUpperCase()+P[p].slice(1),q:t==='q',word:v.i,tr:v.r};
+  const prompt={kind:'sent',task:`${PRU[p]} · ${label}`,lead:P[p][0].toUpperCase()+P[p].slice(1),q:t==='q',word:v.i,base:v.base};
   return {t,prompt,...r,answer:r.parts.join('')};
 }
 const SUB={a:['e'],e:['a'],ı:['i','u'],i:['ı','ü'],u:['ü','ı'],ü:['u','i'],o:['ö'],ö:['o'],d:['t'],t:['d'],ğ:['k','g'],k:['ğ'],b:['p'],p:['b'],c:['ç'],ç:['c'],g:['k'],y:['']};

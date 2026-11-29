@@ -7,12 +7,12 @@ import { playBtn, speak, letterKeys, wireKeys, lang } from './common.js';
 import { shownText, gqPrompt } from './prompts.js';
 import { save, runner, course } from './state.js';
 import { t } from './i18n.js';
-import { pick, cmp } from '../core/text.js';
+import { pick } from '../core/text.js';
 
 /* Words for the codes the core uses */
 const ASK = { meaning: () => t('player.askMeaning'), translate: () => t('player.askTranslate', lang()) };
 const NOTE = { listenRepeat: () => t('player.listenRepeat') };
-const LISTEN_NOTE = { letters: () => t('player.letters', { letters: [...course.META.letters].join(' ') }) };
+const LISTEN_NOTE = { letters: () => t('player.letters', { letters: [...course.lang.letters].join(' ') }) };
 const LISTEN_TITLE = { mc: 'player.listenMc', build: 'player.listenBuild', type: 'player.listenType' };
 /* Praise in the interface language and in the language being learned */
 const praise = () => [...t('player.praise'), ...course.META.praise];
@@ -74,7 +74,7 @@ const TYPES = {
       const short = s._o.every(o => o.length < 15);
       frame(`<h2 class="q-t">${s.ask ? ASK[s.ask]() : t('player.askChoose')}</h2>
         <div class="q-card"><div class="q-main">${s.show ? shownText(s.show) : s.q}</div>${s.say ? playBtn(s.say, 'lg') : ''}</div>
-        <div class="opts ${short ? 'two' : ''}">${s._o.map((o, i) => `<button class="opt ${s.trOpts ? 'tr' : ''}" data-i="${i}">${esc(o)}</button>`).join('')}</div>`, t('common.check'), false);
+        <div class="opts ${short ? 'two' : ''}">${s._o.map((o, i) => `<button class="opt ${s.targetFont ? 'target' : ''}" data-i="${i}">${esc(o)}</button>`).join('')}</div>`, t('common.check'), false);
       wireOpts();
       if (s.say && s.auto) speak(s.say, 1, $('.q-card .say', root));
     },
@@ -92,7 +92,7 @@ const TYPES = {
       const typing = P.mode === 'type';
       frame(`<h2 class="q-t">${typing ? t('player.gqType') : t('player.gqChoose')}</h2><div class="q-card"><div class="q-main">${gqPrompt(s.q.prompt)}</div></div>
         ${typing ? field(t('player.gqPlaceholder'), t('player.answer'))
-          : `<div class="opts two">${s.q.options.map((o, i) => `<button class="opt tr" data-i="${i}">${esc(o)}</button>`).join('')}</div>`}`, t('common.check'), false);
+          : `<div class="opts two">${s.q.options.map((o, i) => `<button class="opt target" data-i="${i}">${esc(o)}</button>`).join('')}</div>`}`, t('common.check'), false);
       if (typing) { const f = $('#field'); focusQuiet(f); wireKeys(f, () => enable(f.value.trim())); $('#cta').onclick = check; }
       else wireOpts();
     },
@@ -110,7 +110,7 @@ const TYPES = {
     render(s) {
       runner.prepare(s);
       ui.line = [];
-      frame(`<h2 class="q-t">${t('player.build')}</h2><div class="q-card"><div class="q-main big-ru">${esc(s.ru)}</div></div><div class="line" id="line"></div><div class="bank" id="bank"></div>`, t('common.check'), false);
+      frame(`<h2 class="q-t">${t('player.build')}</h2><div class="q-card"><div class="q-main big-base">${esc(s.base)}</div></div><div class="line" id="line"></div><div class="bank" id="bank"></div>`, t('common.check'), false);
       drawBuild(s, true); $('#cta').onclick = check;
     },
     check(s) {
@@ -124,7 +124,7 @@ const TYPES = {
     render(s) {
       const { L, R } = runner.prepare(s);
       const st = { l: null, r: null, done: 0, err: 0 };
-      frame(`<h2 class="q-t">${t('player.match')}</h2><div class="match"><div>${L.map(x => `<button class="mt tr" data-side="l" data-i="${x.i}">${esc(x.t)}</button>`).join('')}</div><div>${R.map(x => `<button class="mt" data-side="r" data-i="${x.i}">${esc(x.t)}</button>`).join('')}</div></div>`, t('common.next'), false);
+      frame(`<h2 class="q-t">${t('player.match')}</h2><div class="match"><div>${L.map(x => `<button class="mt target" data-side="l" data-i="${x.i}">${esc(x.t)}</button>`).join('')}</div><div>${R.map(x => `<button class="mt" data-side="r" data-i="${x.i}">${esc(x.t)}</button>`).join('')}</div></div>`, t('common.next'), false);
       $$('.mt', root).forEach(b => b.onclick = () => {
         if (b.classList.contains('done')) return;
         $$(`.mt[data-side="${b.dataset.side}"]`, root).forEach(x => x.classList.remove('sel'));
@@ -151,12 +151,12 @@ const TYPES = {
       else if (s.m === 'build') { ui.line = []; inner = '<div class="line" id="line"></div><div class="bank" id="bank"></div>'; }
       else inner = field(t('player.typeIn', lang()), t('player.whatYouHear'));
       frame(`<h2 class="q-t">${t(LISTEN_TITLE[s.m])}</h2>
-        <div class="hear"><button class="hear-main" id="hear" data-say="${esc(s.tr)}" aria-label="${esc(t('player.again'))}">${ICON.speaker}</button>
-        <button class="hear-slow" data-say="${esc(s.tr)}" data-rate="0.65">${t('player.slower')}</button></div>${inner}`, t('common.check'), false);
+        <div class="hear"><button class="hear-main" id="hear" data-say="${esc(s.target)}" aria-label="${esc(t('player.again'))}">${ICON.speaker}</button>
+        <button class="hear-slow" data-say="${esc(s.target)}" data-rate="0.65">${t('player.slower')}</button></div>${inner}`, t('common.check'), false);
       if (s.m === 'mc') wireOpts();
       else if (s.m === 'build') { drawBuild(s, false); $('#cta').onclick = check; }
       else { const f = $('#field'); wireKeys(f, () => enable(f.value.trim())); $('#cta').onclick = check; }
-      speak(s.tr, 1, $('#hear'));
+      speak(s.target, 1, $('#hear'));
     },
     check(s) {
       const r = runner.check(s, s.m === 'mc' ? { sel: ui.sel } : s.m === 'build' ? { line: ui.line } : { given: $('#field').value });
@@ -169,12 +169,12 @@ const TYPES = {
   },
   speak: {
     render(s) {
-      frame(`<h2 class="q-t">${t('player.speakTitle', lang())}</h2><div class="q-card tall"><div class="mic-badge">${ICON.mic}</div><div class="q-main big-ru center">${esc(s.ru)}</div></div>
+      frame(`<h2 class="q-t">${t('player.speakTitle', lang())}</h2><div class="q-card tall"><div class="mic-badge">${ICON.mic}</div><div class="q-main big-base center">${esc(s.base)}</div></div>
         <div id="reveal"><p class="hint center">${t('player.speakHint')}</p></div>`, t('player.reveal'), true);
       $('#cta').onclick = () => {
-        $('#reveal').innerHTML = `<div class="card answer step-in"><div><b>${esc(s.tr)}</b></div>${playBtn(s.tr, 'lg')}</div><p class="hint center">${t('player.speakAgain')}</p>`;
+        $('#reveal').innerHTML = `<div class="card answer step-in"><div><b>${esc(s.target)}</b></div>${playBtn(s.target, 'lg')}</div><p class="hint center">${t('player.speakAgain')}</p>`;
         $('.pl-foot', root).innerHTML = `<div class="pair-btn"><button class="btn soft" id="no">${t('player.stillLearning')}</button><button class="btn" id="yes">${t('player.gotIt')}</button></div>`;
-        speak(s.tr, 1, $('.answer .say', root));
+        speak(s.target, 1, $('.answer .say', root));
         $('#yes').onclick = () => { settle(s, true); next(); };
         $('#no').onclick = () => { settle(s, false); next(); };
       };
@@ -203,7 +203,7 @@ function drawBuild(s, speakTiles) {
   $('#bank').innerHTML = s._t.map(x => `<button class="tile ${ui.line.includes(x.i) ? 'used' : ''}" data-id="${x.i}" ${ui.line.includes(x.i) ? 'tabindex="-1" aria-hidden="true"' : ''}>${esc(x.w)}</button>`).join('');
   if (ui.locked) return;
   $$('#line .tile').forEach(b => b.onclick = () => { ui.line = ui.line.filter(x => x !== +b.dataset.id); drawBuild(s, speakTiles); });
-  $$('#bank .tile:not(.used)').forEach(b => b.onclick = () => { ui.line.push(+b.dataset.id); if (speakTiles) speak(cmp(word(+b.dataset.id))); drawBuild(s, speakTiles); });
+  $$('#bank .tile:not(.used)').forEach(b => b.onclick = () => { ui.line.push(+b.dataset.id); if (speakTiles) speak(course.lang.cmp(word(+b.dataset.id))); drawBuild(s, speakTiles); });
   enable(ui.line.length > 0);
 }
 

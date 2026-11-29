@@ -11,6 +11,5 @@
   "greet": {"night":"İyi geceler","morning":"Günaydın","day":"İyi günler","evening":"İyi akşamlar"},
   "praise": ["Doğru!","Aferin!","Harika!"],
   "perfect": "Mükemmel!",
-  "bye": "Yarın görüşürüz!",
-  "letters": "çğıöşü"
+  "bye": "Yarın görüşürüz!"
 }

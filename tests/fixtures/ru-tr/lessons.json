@@ -1,0 +1,31 @@
+{
+  "talk": [
+    {
+      "u": "İlk sözler",
+      "d": "Selamlaşmak, teşekkür etmek",
+      "c": "#007AFF",
+      "ls": [
+        {
+          "id": "r1",
+          "t": "Merhaba ve nasılsın",
+          "steps": [
+            {"k":"learn","t":"Selamlaşma","b":"Her gün duyacağın sözler. Dinlemek için söze dokun.","ex":[["Привет","Merhaba"],["Доброе утро","Günaydın"],["Добрый вечер","İyi akşamlar"],["Пока","Görüşürüz"],["Как дела?","Nasılsın?"]]},
+            {"k":"mc","q":"«Günaydın» Rusça nasıl söylenir?","o":["Доброе утро","Добрый вечер","Пока","Привет"],"ol":"target"},
+            {"k":"mc","q":"<b>Пока</b> ne demek?","o":["Görüşürüz","Merhaba","İyi akşamlar","Nasılsın?"],"say":"Пока"},
+            {"k":"match","p":[["Привет","Merhaba"],["Пока","Görüşürüz"],["Как дела?","Nasılsın?"]]},
+            {"k":"build","base":"Nasılsın?","a":"Как дела?","x":["Привет"]}
+          ]
+        },
+        {
+          "id": "r2",
+          "t": "Teşekkürler",
+          "steps": [
+            {"k":"learn","t":"Teşekkür etmek","b":"","ex":[["Спасибо","Teşekkürler"],["Пожалуйста","Lütfen"],["Извините","Affedersiniz"],["Ничего страшного","Önemli değil"]]},
+            {"k":"build","base":"Teşekkürler.","a":"Спасибо.","x":["Пока"]}
+          ]
+        }
+      ]
+    }
+  ],
+  "gram": []
+}

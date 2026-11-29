@@ -6,7 +6,9 @@
     "loadError": "Couldn’t load the course. Check your connection and reload the page."
   },
   "langs": {
-    "tr": { "name": "Turkish", "in": "in Turkish" }
+    "tr": { "name": "Turkish", "in": "in Turkish" },
+    "ru": { "name": "Russian", "in": "in Russian" },
+    "uk": { "name": "Ukrainian", "in": "in Ukrainian" }
   },
   "tabs": {
     "today": "Today",

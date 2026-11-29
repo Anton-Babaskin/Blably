@@ -1,0 +1,24 @@
+[
+  {
+    "g": "Temel",
+    "d": "Her gün duyduğun sözler.",
+    "cats": [
+      {
+        "id": "greet",
+        "n": "Selamlaşma",
+        "s": "привет",
+        "c": "#007AFF",
+        "it": [
+          ["привет","merhaba"],
+          ["спасибо","teşekkürler"],
+          ["да","evet"],
+          ["нет","hayır"],
+          ["хорошо","iyi"],
+          ["пока","görüşürüz"],
+          ["ещё","daha"],
+          ["всё","hepsi"]
+        ]
+      }
+    ]
+  }
+]

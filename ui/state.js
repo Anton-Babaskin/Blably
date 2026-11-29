@@ -47,6 +47,6 @@ export async function loadCourse(id) {
   course = indexCourse(pack);
   srs = createSRS(S, { today, has: k => course.DICT.has(k) });
   sessions = createSessions({ S, course, srs });
-  runner = createRunner({ S, G, srs, now, grammar: pack.grammar });
+  runner = createRunner({ S, G, srs, now, grammar: pack.grammar, lang: course.lang });
   Sound.load(pack.course.voice, pack.course.audioStart);
 }

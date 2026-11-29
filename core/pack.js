@@ -3,13 +3,14 @@
                    which word groups feed listening and the word of the day, phrases in the target language for the screens
      lessons.json  {talk: [unit], gram: [unit]}; unit {u, d, c, ls: [lesson]}; lesson {id, t, steps: [step]}
      words.json    [group]; group {g, d, cats: [cat]}; cat {id, n, s, c, it: [[target, base, example?]]}
-     grammar.json  {nouns: [{w, r, s?, p?}], verbs: [{i, s, r, sf?, sp?}], topics: {key: {n, g}}}
-   Steps: learn {t, b, ex: [[target, base]]}, mc {q, o, why?, say?}, build {ru, a, x}, match {p: [[target, base]]}, gen {topics, n}.
+     grammar.json  {nouns: [{w, base, s?, p?}], verbs: [{i, s, base, sf?, sp?}], topics: {key: {n, g}}} — empty when the course has no grammar engine
+   Steps: learn {t, b, ex: [[target, base]]}, mc {q, o, ol?: 'target', why?, say?} (o[0] is right; ol says the options are in the target language),
+   build {base, a, x}, match {p: [[target, base]]}, gen {topics, n}.
    The screens fetch the files; here we check them. */
 
 export const PACK_FILES = ['course', 'lessons', 'words', 'grammar'];
-const STEP_FIELDS = { learn: ['t', 'ex'], mc: ['q', 'o'], build: ['ru', 'a'], match: ['p'], gen: ['topics', 'n'] };
-const COURSE_FIELDS = ['id', 'target', 'base', 'voice', 'audioStart', 'defaultTopics', 'listen', 'wordOfDay', 'firstGrammar', 'greet', 'praise', 'perfect', 'bye', 'letters'];
+const STEP_FIELDS = { learn: ['t', 'ex'], mc: ['q', 'o'], build: ['base', 'a'], match: ['p'], gen: ['topics', 'n'] };
+const COURSE_FIELDS = ['id', 'target', 'base', 'voice', 'audioStart', 'defaultTopics', 'listen', 'wordOfDay', 'firstGrammar', 'greet', 'praise', 'perfect', 'bye'];
 const GREET = ['night', 'morning', 'day', 'evening'];
 
 /* Every problem in the package as a readable line; an empty list means the package is fine */
@@ -22,10 +23,10 @@ export function checkPack(pack) {
   const { course: c, lessons: L, words: W, grammar: G } = pack;
 
   /* grammar.json */
-  need(isArr(G.nouns) && G.nouns.every(n => str(n.w) && str(n.r)), 'grammar.json: nouns need {w, r}');
-  need(isArr(G.verbs) && G.verbs.every(v => str(v.i) && str(v.s) && str(v.r)), 'grammar.json: verbs need {i, s, r}');
+  need(isArr(G.nouns) && G.nouns.every(n => str(n.w) && str(n.base)), 'grammar.json: nouns need {w, base}');
+  need(isArr(G.verbs) && G.verbs.every(v => str(v.i) && str(v.s) && str(v.base)), 'grammar.json: verbs need {i, s, base}');
   const topics = G.topics && typeof G.topics === 'object' ? G.topics : {};
-  need(Object.values(topics).length > 0 && Object.values(topics).every(tp => str(tp.n) && str(tp.g)), 'grammar.json: topics need {n, g}');
+  need(G.topics && typeof G.topics === 'object' && Object.values(topics).every(tp => str(tp.n) && str(tp.g)), 'grammar.json: topics need {n, g}');
 
   /* words.json */
   const cats = new Set();

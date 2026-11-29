@@ -22,7 +22,7 @@ document.addEventListener('click', e => {
   if (b) { e.stopPropagation(); speak(b.dataset.say, b.dataset.rate ? +b.dataset.rate : 1, b.querySelector('.say') || b); }
 }, true);
 /* Buttons for the letters of the language being learned that a keyboard may lack */
-export const letterKeys = () => `<div class="keys">${[...course.META.letters].map(c => `<button class="key" data-c="${c}" tabindex="-1">${c}</button>`).join('')}</div>`;
+export const letterKeys = () => `<div class="keys">${[...course.lang.letters].map(c => `<button class="key" data-c="${c}" tabindex="-1">${c}</button>`).join('')}</div>`;
 export function wireKeys(input, onChange) {
   $$('.key').forEach(k => {
     k.onmousedown = e => e.preventDefault();
