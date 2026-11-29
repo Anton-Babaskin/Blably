@@ -7,3 +7,6 @@ const KEY = 'talktonic_v4';
 const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 export const loadState = day => restore({ v4: get(KEY), v3: get('turkce_v3'), older: get('turkce_v2') || get('turkce_v1') }, day);
 export function saveState(G) { try { localStorage.setItem(KEY, JSON.stringify(G)); } catch (e) {} }
+/* Small marks of this device only (a hint already closed): not progress, not carried to other devices */
+export const getFlag = k => !!get(k);
+export function setFlag(k) { try { localStorage.setItem(k, '1'); } catch (e) {} }

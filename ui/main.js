@@ -8,6 +8,7 @@ import { useLang, startLang, t } from './i18n.js';
 import { esc } from './dom.js';
 import { APP_NAME } from './common.js';
 import { startCourse } from '../core/catalog.js';
+import { startOffline } from './offline.js';
 
 const [langDone, listDone] = await Promise.allSettled([useLang(startLang(G.lang)), loadCatalog()]);
 function fail(e) {
@@ -22,5 +23,6 @@ else {
   if (!id) App.choose();
   else {
     try { await loadCourse(id); App.go('today'); } catch (e) { fail(e); }
+    startOffline();
   }
 }

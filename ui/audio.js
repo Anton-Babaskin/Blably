@@ -11,7 +11,7 @@ export const Sound = (() => {
   const el = new Audio();
   el.preload = 'auto';
   let unlocked = false, stopAt = 0, token = 0, lastUrl = null;
-  let lang = '', dir = '', ready = Promise.resolve();
+  let lang = '', dir = '', ready = Promise.resolve(), current = {};
 
   /* Switch to a language's voice: fetch its index, then the packs needed right away.
      Until the index arrives, say() and preload() wait for it. */
@@ -20,6 +20,7 @@ export const Sound = (() => {
     lang = voice; dir = `audio/${voice}/`;
     where.clear(); packs.clear();
     ready = fetch(dir + 'index.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(index => {
+      current = index;
       for (const [pack, list] of Object.entries(index)) {
         let off = 0;
         for (const [key, len] of list) {
@@ -112,5 +113,7 @@ export const Sound = (() => {
     } catch (e) { /* refused by the browser: the text stays on screen */ }
   }
 
-  return { load, say, preload, onState: fn => listeners.push(fn) };
+  /* The voice folder and its index, for saving audio to work offline */
+  const info = async () => { await ready; return { dir, index: current }; };
+  return { load, say, preload, info, onState: fn => listeners.push(fn) };
 })();
