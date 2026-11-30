@@ -152,12 +152,23 @@
     "speak": "I speak",
     "learn": "I want to learn"
   },
+  "home": {
+    "title": "Add Talktonic to your Home Screen",
+    "how": "Tap Share, then “Add to Home Screen”. It will open like a normal app and work without internet."
+  },
   "settings": {
     "title": "Settings",
     "course": "Course",
     "explained": "Explained in: {base}",
     "language": "Interface language",
     "languageNote": "Changes buttons and hints. Lessons stay in the course language.",
-    "auto": "Same as browser"
+    "auto": "Same as browser",
+    "offline": "Offline",
+    "offlineSaved": "Audio: {saved} of {total} MB saved",
+    "offlineAll": "All audio is saved: lessons, words and grammar work without internet.",
+    "offlineGet": "Download all audio · {size} MB",
+    "offlineLoading": "Downloading… {pct}%",
+    "offlineFail": "Couldn’t download. Check your connection and try again.",
+    "offlineNote": "The app and the lessons you open are saved by themselves. The rest of the audio only on request, so mobile data isn’t used silently."
   }
 }

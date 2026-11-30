@@ -10,6 +10,7 @@ import { speakKey } from '../core/text.js';
 import { UI_LANGS, LANG_NAMES } from '../core/i18n.js';
 import { streak, dateKey, daySlot, resetState } from '../core/progress.js';
 import { bases, targetsFor, firstBase } from '../core/catalog.js';
+import { offlinePossible, audioOffline, saveAllAudio, homeHintWanted, homeHintDone } from './offline.js';
 
 const LISTEN_COUNT = 10, GRAMMAR_COUNT = 10;
 
@@ -37,6 +38,7 @@ export const App = (() => {
       return `${topbar()}
       <header class="head"><div class="eyebrow">${now().toLocaleDateString(currentLang(), { weekday: 'long', day: 'numeric', month: 'long' })}</div>
         <h1 class="greet"><span>${g[0]}</span>${playBtn(g[0], 'soft lg')}</h1><p class="lead">${g[1]}. ${t('today.lead')}</p></header>
+      ${homeHintWanted() ? `<section class="card hint-home rise">${tileIcon(ICON.share)}<span class="row-t"><b>${t('home.title')}</b><i>${t('home.how')}</i></span><button class="hint-x" id="home-x" aria-label="${esc(t('player.close'))}">${ICON.x}</button></section>` : ''}
       <section class="card goal rise">
         <div class="goal-top"><div class="goal-ring">${ring(xp, G.goal, 76)}<span><b>${xp}</b><i>${t('today.of', { n: G.goal })}</i></span></div>
           <div><div class="eyebrow blue">${t('today.goal')}</div><div class="goal-t">${doneN === 3 ? t('today.planDone') : xp >= G.goal ? t('today.goalReached') : t('today.xpLeft', { n: Math.max(0, G.goal - xp) })}</div><div class="goal-s">${t('today.steps', { done: doneN, total: 3 })}</div></div></div>
@@ -110,7 +112,8 @@ export const App = (() => {
         ${choice('auto', t('settings.auto'), LANG_NAMES[chosenLang(null)])}
         ${UI_LANGS.map(l => choice(l, LANG_NAMES[l])).join('')}
       </div>
-      <p class="sec-d note">${t('settings.languageNote')}</p>`;
+      <p class="sec-d note">${t('settings.languageNote')}</p>
+      ${offlinePossible() ? `<div class="label">${t('settings.offline')}</div><div class="card pad rise off" id="offline"></div><p class="sec-d note">${t('settings.offlineNote')}</p>` : ''}`;
     },
     /* «Я говорю на… → хочу учить…». At the first start (several courses, none chosen yet) there is no way back. */
     pick() {
@@ -123,6 +126,22 @@ export const App = (() => {
       <div class="card rows rise" role="radiogroup" aria-label="${esc(t('pick.learn'))}">${targetsFor(catalog, base).map(c => radio('course', c.id, t(`langs.${c.target}.name`), '', c.id === G.course)).join('')}</div>`;
     }
   };
+  /* Settings, «Без интернета»: how much audio is saved, and a button to save the rest */
+  const mb = n => new Intl.NumberFormat(currentLang(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n / 1048576);
+  async function drawOffline(failed) {
+    const st = await audioOffline(), box = $('#offline', app);
+    if (!st || !box) return;
+    box.innerHTML = `<div class="off-t">${st.complete ? t('settings.offlineAll') : t('settings.offlineSaved', { saved: mb(st.saved), total: mb(st.total) })}</div>
+      <span class="meter"><i style="width:${Math.round(st.saved / st.total * 100)}%"></i></span>
+      ${failed ? `<p class="sec-d">${t('settings.offlineFail')}</p>` : ''}
+      ${st.complete ? '' : `<button class="btn soft" id="off-get">${t('settings.offlineGet', { size: mb(st.missingBytes) })}</button>`}`;
+    const b = $('#off-get', box);
+    if (b) b.onclick = async () => {
+      const show = p => { b.disabled = true; b.textContent = t('settings.offlineLoading', { pct: Math.round(p * 100) }); $('.meter i', box).style.width = Math.round((st.saved + p * st.missingBytes) / st.total * 100) + '%'; };
+      show(0);
+      try { await saveAllAudio(show); drawOffline(); } catch (e) { console.error(e); drawOffline(true); }
+    };
+  }
   /* A row with a tick, one of a group */
   const radio = (attr, id, name, sub, on) => `<button class="row choice" role="radio" aria-checked="${on}" data-${attr}="${esc(id)}"><span class="row-t"><b>${esc(name)}</b>${sub ? `<i>${esc(sub)}</i>` : ''}</span><span class="pick">${ICON.ok}</span></button>`;
 
@@ -156,6 +175,8 @@ export const App = (() => {
     on('#gear', () => { V.back = V.tab; go('settings'); });
     on('#back', () => { if (V.tab === 'settings') go(V.back); else if (V.tab === 'pick') go('settings'); else { V.cat = null; render(); window.scrollTo(0, 0); } });
     on('#s-course', () => { V.base = null; go('pick'); });
+    on('#home-x', el => { homeHintDone(); el.closest('.hint-home').remove(); });
+    if ($('#offline', app)) drawOffline();
     on('[data-base]', el => { V.base = el.dataset.base; render(); });
     on('[data-course]', async el => {
       const id = el.dataset.course;
